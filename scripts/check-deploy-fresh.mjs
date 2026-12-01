@@ -31,6 +31,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalise } from "./deploy-fresh-normalise.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
@@ -56,21 +57,12 @@ if (!baseUrl || files.length === 0) {
 
 const sha = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 12);
 
-// Normalise before hashing. A trailing-newline or CRLF difference in a working
-// copy is not a deploy problem, and a check that cries wolf gets ignored inside
-// a month.
-//
-// 2026-11-25: also drop ".html" from internal link targets, on both sides.
-// Netlify's Pretty URLs post-processing rewrites href="/about.html" to
-// href="/about" in every page it serves, so this check reported drift on all
-// four pages every week from 2026-08-31 to 2026-11-24 while the live site was
-// in fact current. Proof: the live byte counts in issue #5 equal the repo's
-// normalised byte counts minus exactly 5 bytes per internal .html link (index
-// 7 links -35, about 13 -65, guide 10 -50, roadmap 8 -40). Any other change
-// still fails the check.
-const stripHtmlLinks = (s) => s.replace(/(href="[^"#:?]*?)\.html(?=["#?])/g, "$1");
-const normalise = (s) =>
-  stripHtmlLinks(s.replace(/\r\n/g, "\n").replace(/\s+$/, "") + "\n");
+// Normalise before hashing: CRLF, trailing whitespace, and Netlify's Pretty
+// URLs rewrite of internal links (drops ".html" and swaps the hrefs to single
+// quotes). Each rule, with the evidence for it, is in
+// scripts/deploy-fresh-normalise.mjs, and scripts/test-deploy-fresh.mjs (part
+// of `npm test`) proves a real edit still fails. A check that cries wolf gets
+// ignored inside a month.
 
 async function fetchLive(file) {
   // Always ask for an uncached copy: a stale CDN edge is part of the bug class
