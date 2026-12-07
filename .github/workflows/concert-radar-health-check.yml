@@ -3,6 +3,11 @@ name: Concert Radar health check
 # 2026-10-28: moved from 11:00 UTC to 18:00 UTC so no run starts before 10 am
 # Pacific all year (18:00 UTC is 10:00 PST and 11:00 PDT). Still after the
 # Sunday sweep, which now runs at 19:00 UTC.
+# 2026-12-07: a failure no longer turns the run red, because a red scheduled
+# run emails Susan. It is reported to the daily sites brief instead: the
+# record-status job at the bottom writes pass or fail, with the reason, to
+# checks.json on the check-status branch. See scripts/record-check.mjs.
+
 on:
   schedule:
     - cron: "0 18 * * 1"
@@ -15,6 +20,13 @@ permissions:
 jobs:
   concert-radar-health-check:
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: concert-radar
+      every_hours: "168"
+      report: ${{ steps.check.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,7 +39,7 @@ jobs:
         id: check
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node scripts/concert-radar-health-check.mjs
+        run: node scripts/record-check.mjs run --check concert-radar --every 168 -- node scripts/concert-radar-health-check.mjs
         continue-on-error: true
 
       - name: Open pull request if a repair or a venue disable was made
@@ -48,8 +60,22 @@ jobs:
             --title "${{ steps.check.outputs.pr_title }}" \
             --body-file "${{ steps.check.outputs.pr_body_path }}"
 
-      - name: Fail the run if something needs human attention
-        if: steps.check.outcome == 'failure'
-        run: |
-          echo "Health check found something it could not resolve on its own (a disabled venue, a stale catalog-cache, or a SeatGeek spot-check failure). See the job summary above and, if one was opened, the auto-repair PR." >&2
-          exit 1
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Writes only checks.json on the check-status branch. See record-check.mjs.
+  record-status:
+    needs: [concert-radar-health-check]
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record

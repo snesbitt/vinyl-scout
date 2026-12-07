@@ -16,6 +16,16 @@ on:
     # 10 am Pacific all year (19:00 UTC is 11:00 PST and 12:00 PDT).
     - cron: "0 19 * * 1"
 
+# 2026-12-07: results go to the daily sites brief, not to Susan's inbox.
+# The weekly run used to open the deploy-freshness issue and turn red, and
+# both email her. Her words: "i don't want more emails tied to these checks
+# they should ping you and you make updates and changes after we've
+# decided". Now each check writes its result as a step output; on the
+# schedule the run stays green and the record-status job writes the results
+# to checks.json on the check-status branch, which the brief reads. On a
+# push or pull request the tests still fail red, so a broken change cannot
+# merge quietly. See scripts/record-check.mjs.
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -29,6 +39,10 @@ jobs:
     # supported, ordinary value in another job's `if:` condition.
     outputs:
       has_netlify_token: ${{ steps.check-netlify-token.outputs.has_token }}
+      check: tests
+      every_hours: "168"
+      report: ${{ steps.tests.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -41,14 +55,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Red on a push or pull request, as before. On the weekly schedule a
+      # failure is recorded instead, so it reaches the brief, not an inbox.
       - name: Run tests
-        run: npm test
+        id: tests
+        continue-on-error: ${{ github.event_name == 'schedule' }}
+        run: node scripts/record-check.mjs run --check tests --every 168 -- npm test
 
       - name: Check whether NETLIFY_AUTH_TOKEN is set
         id: check-netlify-token
         env:
           TOKEN_IS_SET: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
         run: echo "has_token=$TOKEN_IS_SET" >> "$GITHUB_OUTPUT"
+
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
 
   # Added alongside the branch-protection/PR workflow change (see CLAUDE.md's
   # matching entry): deploys via the Netlify CLI, driven explicitly by
@@ -176,9 +199,15 @@ jobs:
     name: Deploy freshness check (live site vs. repo)
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
     permissions:
       contents: read
-      issues: write
+    outputs:
+      check: deploy-fresh
+      every_hours: "168"
+      report: ${{ steps.freshness.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -193,54 +222,32 @@ jobs:
 
       - name: Compare the live site against this repo
         id: freshness
-        run: |
-          set +e
-          npm run check:deploy -- --json > deploy-freshness-result.json
-          CODE=$?
-          set -e
-          cat deploy-freshness-result.json
-          if [ "$CODE" -ne 0 ]; then
-            echo "drifted=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "drifted=false" >> "$GITHUB_OUTPUT"
-          fi
+        # 2026-12-07: a mismatch used to open an issue and fail the run. It
+        # is recorded instead (record-status below). If the brief reports
+        # deploy-fresh failing, check first for a LOCKED deploy: this is the
+        # failure that froze vinylscout.org on a 2026-08-14 deploy for 8
+        # days while Netlify's API reported it ready.
+        continue-on-error: true
+        run: node scripts/record-check.mjs run --check deploy-fresh --every 168 -- npm run check:deploy
 
-      # One open issue per incident, not one per week the drift persists --
-      # re-runs while the same drift is still open add a comment instead of
-      # piling up duplicate issues.
-      - name: Open or update an issue if the live site has drifted
-        if: steps.freshness.outputs.drifted == 'true'
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Schedule and pushes to main only. The only job here that writes to the
+  # repo for a check, and it writes only checks.json on the check-status
+  # branch: never main, never data. See scripts/record-check.mjs.
+  record-status:
+    needs: [test, deploy-freshness]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TITLE="Deploy freshness check failed: live site does not match main"
-          BODY_FILE="$(mktemp)"
-          {
-            echo "Weekly scheduled \`npm run check:deploy\` found that vinylscout.org does not"
-            echo "byte-for-byte match what is committed on \`main\` ($(date -u +%Y-%m-%dT%H:%M:%SZ))."
-            echo ""
-            echo "This is the exact failure mode that froze vinylscout.org on a 2026-08-14 deploy"
-            echo "for 8 days -- Netlify's API reported that deploy \`ready\` the whole time. Check"
-            echo "first for a LOCKED deploy: app.netlify.com -> this site -> Deploys -> find the"
-            echo "one marked Locked -> Unlock -> Trigger deploy."
-            echo ""
-            echo "Full comparison (scripts/check-deploy-fresh.mjs --json):"
-            echo '```json'
-            cat deploy-freshness-result.json
-            echo '```'
-            echo ""
-            echo "Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          } > "$BODY_FILE"
-
-          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$TITLE in:title" --state open --json number --jq '.[0].number // empty')"
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file "$BODY_FILE"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$BODY_FILE"
-          fi
-
-      - name: Fail the run so it shows red, not just the issue
-        if: steps.freshness.outputs.drifted == 'true'
-        run: |
-          echo "Live site does not match this repo's main branch. See the opened/updated issue for details." >&2
-          exit 1
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record
