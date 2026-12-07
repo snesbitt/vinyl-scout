@@ -1,5 +1,5 @@
 // Vinyl Scout — Watching-store backup logic
-// version: 1
+// version: 2
 //
 // Added 2026-08-09 after a data-loss incident: individual artists in the
 // `watching` Blobs store (Ziggy Marley, Black Uhuru, Burning Spear) were
@@ -17,6 +17,10 @@
 //   - One direction: store -> snapshot. Restore is manual.
 //   - No deletions of old backups.
 
+// v2 (2026-12-07): named for the slot it covers, not the UTC date of the
+// run, and never overwrites a file for another slot (it fails instead).
+// Rule and reasons: ./backup-night.mjs.
+import { WATCHING_SLOT_UTC, nightFor, planBackupWrite } from './backup-night.mjs';
 import { getStore } from '@netlify/blobs';
 
 function isSentinel(id) {
@@ -38,9 +42,10 @@ export async function runWatchingBackup() {
   }
   items.sort((a, b) => (a.id || '').localeCompare(b.id || ''));
 
-  const today = startedAt.slice(0, 10);
+  const today = nightFor(startedAt, WATCHING_SLOT_UTC); // the slot this snapshot covers, see ./backup-night.mjs
   const snapshot = {
     snapshot_at: startedAt,
+    covers_night: today,
     item_count: items.length,
     items: items,
   };
@@ -66,6 +71,16 @@ export async function runWatchingBackup() {
   if (checkRes.ok) {
     const existing = await checkRes.json();
     existingSha = existing.sha;
+    // Never overwrite a snapshot for another slot. No move through the
+    // Contents API here: a manual run fails loudly instead, and the next
+    // scheduled Actions run moves an old-style file to its own name.
+    let existingJson = null;
+    try {
+      existingJson = JSON.parse(Buffer.from(existing.content || '', existing.encoding === 'base64' ? 'base64' : 'utf-8').toString('utf-8'));
+    } catch {
+      existingJson = {}; // unreadable: planBackupWrite treats an unknown slot as a refusal
+    }
+    planBackupWrite({ night: today, slotUtc: WATCHING_SLOT_UTC, readExisting: (n) => (n === today ? existingJson : null), allowMoves: false });
   }
 
   const body = {

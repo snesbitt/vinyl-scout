@@ -38,7 +38,7 @@
 </header>
 
 <article class="article" role="main">
-  <p class="article__kicker">How it works · v61 charter · November 2026</p>
+  <p class="article__kicker">How it works · v62 charter · December 2026</p>
   <h1>A pocket catalog for a personal record collection.</h1>
   <p class="article__lede">
     Vinyl Scout is a catalog of <span data-live="records">about a hundred</span> records. For each one it holds a condition
@@ -273,7 +273,10 @@
   <p>
     Every record is backed up automatically. A daily job commits the whole
     catalog to <code>backups/YYYY-MM-DD.json</code> in the GitHub repo. A
-    backup can also run on demand.
+    backup can also run on demand. Each file is named for the day it covers,
+    not the hour it happened to run: GitHub often starts the job hours late,
+    and a late run must never overwrite the day before. Files from before
+    7 December 2026 carry the date they ran.
   </p>
   <p>
     The catalog is read-only for the public; anyone can browse it. Edits
