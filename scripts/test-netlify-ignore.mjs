@@ -136,6 +136,17 @@ try {
     });
     check('no cached commit ref builds rather than skipping', r.status, 1);
   }
+  {
+    // Added 2026-12-07. With no build cache, Netlify sets CACHED_COMMIT_REF to
+    // the commit being built. The diff is then empty, so without this guard
+    // every deploy is skipped (Fitness Log, 2026-11-14 to 2026-12-07).
+    const r = spawnSync('bash', ['scripts/netlify-ignore.sh'], {
+      cwd: work,
+      env: { ...process.env, CACHED_COMMIT_REF: base, COMMIT_REF: base },
+      encoding: 'utf-8',
+    });
+    check('cached ref equal to this commit builds rather than skipping', r.status, 1);
+  }
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
