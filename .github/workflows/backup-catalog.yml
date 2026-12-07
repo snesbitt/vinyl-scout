@@ -37,6 +37,11 @@ name: Daily catalog backup
 # run can no longer take the next day's name and overwrite it. If you move
 # the cron, change the slot time in netlify/lib/backup-night.mjs too;
 # scripts/test-backup-night.mjs fails until the two match.
+# 2026-12-07: a failure no longer turns the run red, because a red scheduled
+# run emails Susan. It is reported to the daily sites brief instead: the
+# record-status job at the bottom writes pass or fail, with the reason, to
+# checks.json on the check-status branch. See scripts/record-check.mjs.
+
 on:
   schedule:
     - cron: "5 18 * * *"
@@ -48,6 +53,13 @@ permissions:
 jobs:
   backup-catalog:
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: backup-catalog
+      every_hours: "24"
+      report: ${{ steps.backup.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,7 +70,7 @@ jobs:
 
       - name: Fetch catalog and write snapshot
         id: backup
-        run: node scripts/backup-catalog.mjs
+        run: node scripts/record-check.mjs run --check backup-catalog --every 24 -- node scripts/backup-catalog.mjs
 
       - name: Commit snapshot if changed
         run: |
@@ -96,3 +108,23 @@ jobs:
           done
           echo "::error::Exhausted push retries -- something kept landing on main faster than this job could catch up."
           exit 1
+
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Writes only checks.json on the check-status branch. See record-check.mjs.
+  record-status:
+    needs: [backup-catalog]
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record

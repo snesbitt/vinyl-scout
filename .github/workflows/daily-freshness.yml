@@ -26,6 +26,11 @@ name: Daily freshness check
 # allows a backup to be a day old, so a late run is tolerated rather than
 # flapping.
 
+# 2026-12-07: a failure no longer turns the run red, because a red scheduled
+# run emails Susan. It is reported to the daily sites brief instead: the
+# record-status job at the bottom writes pass or fail, with the reason, to
+# checks.json on the check-status branch. See scripts/record-check.mjs.
+
 on:
   schedule:
     - cron: "30 18 * * *"
@@ -37,6 +42,13 @@ permissions:
 jobs:
   freshness:
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: freshness
+      every_hours: "24"
+      report: ${{ steps.freshness.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,4 +60,25 @@ jobs:
       # No npm ci: check-freshness.mjs has zero dependencies, reads the
       # checkout, and makes no network calls.
       - name: Check backup and cache freshness
-        run: npm run check:freshness
+        id: freshness
+        run: node scripts/record-check.mjs run --check freshness --every 24 -- npm run check:freshness
+
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Writes only checks.json on the check-status branch. See record-check.mjs.
+  record-status:
+    needs: [freshness]
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record

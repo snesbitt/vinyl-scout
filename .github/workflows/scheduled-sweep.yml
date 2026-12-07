@@ -30,6 +30,11 @@ name: Weekly catalog sweep
 # failing intermittently on a plain `git push` that gives up the instant
 # main has moved since checkout -- no retry. Same latent bug here, same fix.
 
+# 2026-12-07: a failure no longer turns the run red, because a red scheduled
+# run emails Susan. It is reported to the daily sites brief instead: the
+# record-status job at the bottom writes pass or fail, with the reason, to
+# checks.json on the check-status branch. See scripts/record-check.mjs.
+
 on:
   schedule:
     - cron: "0 19 * * 0"
@@ -41,6 +46,13 @@ permissions:
 jobs:
   scheduled-sweep:
     runs-on: ubuntu-latest
+    # A failure here is reported through record-status, not by a red run.
+    continue-on-error: true
+    outputs:
+      check: catalog-sweep
+      every_hours: "168"
+      report: ${{ steps.sweep.outputs.report }}
+      job_status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,7 +63,7 @@ jobs:
 
       - name: Sweep catalog and write cache
         id: sweep
-        run: node scripts/scheduled-sweep.mjs
+        run: node scripts/record-check.mjs run --check catalog-sweep --every 168 -- node scripts/scheduled-sweep.mjs
 
       - name: Commit cache if changed
         run: |
@@ -82,3 +94,23 @@ jobs:
           done
           echo "::error::Exhausted push retries -- something kept landing on main faster than this job could catch up."
           exit 1
+
+      - name: Note how this job ended
+        id: outcome
+        if: always()
+        run: echo "status=${{ job.status }}" >> "$GITHUB_OUTPUT"
+
+  # Writes only checks.json on the check-status branch. See record-check.mjs.
+  record-status:
+    needs: [scheduled-sweep]
+    if: always()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record results on the check-status branch
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/record-check.mjs record
