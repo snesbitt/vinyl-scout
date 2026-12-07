@@ -27,7 +27,6 @@
     .phase__name { font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 400; font-size: 26px; color: var(--ink); line-height: 1.1; margin: 0; }
     .phase__status { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; white-space: nowrap; }
     .phase__status--live { color: var(--good); border: 1px solid var(--good); }
-    .phase__status--partial { color: var(--ink-soft, var(--ink)); border: 1px solid var(--ink-faint); }
     .phase__status--future { color: var(--ink-faint); border: 1px solid var(--rule); }
     .phase__focus { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); margin: 10px 0 0; }
     .phase__covers { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin: 8px 0 0; }
@@ -100,7 +99,7 @@
         <span class="phase__status phase__status--live">Live</span>
       </div>
       <p class="phase__focus">Track records you want to buy</p>
-      <p class="phase__covers">Keep a separate list of records you&rsquo;re hunting for, separate from your collection, at /wishlist.html. Add records by hand, or let the weekly sync import your most-played Spotify albums (vinyl pressings only). The weekly sync also imports vinyl saved in your Amazon cart, refreshes Discogs median and asking prices, and never re-adds anything you&rsquo;ve deleted.</p>
+      <p class="phase__covers">Keep a list of records you&rsquo;re hunting for, apart from your collection, at /wishlist.html. Add records by hand, or run a sync on request. The sync imports your most-played Spotify albums (vinyl pressings only) and the vinyl saved in your Amazon cart. A price refresh, also on request, updates Discogs median and asking prices. Nothing you&rsquo;ve deleted is added again. Until 2026-11-25 the sync and the price refresh ran every week as a scheduled task.</p>
     </div>
   </section>
 
@@ -145,10 +144,10 @@
     <div class="phase__body">
       <div class="phase__head">
         <h3 class="phase__name">iOS app</h3>
-        <span class="phase__status phase__status--partial">Partly live</span>
+        <span class="phase__status phase__status--live">Live</span>
       </div>
-      <p class="phase__focus">Easy-start mobile cataloguing</p>
-      <p class="phase__covers">Home-screen icons launch Vinyl Scout and each of the owner&rsquo;s four other Claude-built projects directly, with no browser chrome and no URL to type. That part is live today, through iOS&rsquo;s own &ldquo;Add to Home Screen.&rdquo; Still ahead is a native, camera-first record-adding flow to replace the current Safari photo upload. It hasn&rsquo;t been built, and stays parked until it&rsquo;s scoped.</p>
+      <p class="phase__focus">One tap from the Home Screen</p>
+      <p class="phase__covers">Home-screen icons launch Vinyl Scout and each of the owner&rsquo;s four other Claude-built projects directly, with no browser chrome and no URL to type. It works through iOS&rsquo;s own &ldquo;Add to Home Screen&rdquo;, with no separate app to keep up. This phase was shown as partly live until 2026-12-07, because it also held a native camera app for adding records. That part is now its own planned phase, 7a, and it no longer plans a native app.</p>
     </div>
   </section>
 
@@ -197,6 +196,42 @@
       </div>
       <p class="phase__focus">See who&rsquo;s touring, and who&rsquo;s touring near you</p>
       <p class="phase__covers">A page matching artists from your collection and wishlist against real upcoming tour dates near Berkeley, CA. Coming Soon sweeps them automatically through three sources at once: SeatGeek by artist, JamBase Data as a geo-scoped sweep of the metro area (added 2026-08-13, filtered down to your own artists before it merges in), and a direct scrape of six hand-picked Bay Area venue calendars for the box-office-only shows the other two never carry (a seventh, Freight &amp; Salvage, was dropped 2026-09-01 after its site turned out to block Netlify's IP range regardless of request headers, so its shows are not picked up). When the same artist plays the same venue on several nights, those group into one card with a date range instead of one row per night. Watch an artist to track it before a confirmed date exists. Its shows then appear in the Watching panel with a real date, price, and ticket link, and drop out of Coming Soon rather than showing up twice. Ticketmaster signup is still stuck on an account issue with their support. Bandsintown, Songkick, Eventbrite, Dice.fm, and PredictHQ were all researched and are tracked but not viable right now (see PROJECT.md&rsquo;s Feeds roadmap for why). A Spotify layer stays parked, and gets added only if a real coverage gap shows up, the same discipline that put YouTube last in audio preview. Two more pieces shipped 2026-08-07. A &ldquo;Traveling?&rdquo; panel sweeps every artist in your collection, wishlist, and watching list against a destination city and date range, so a trip elsewhere surfaces shows you&rsquo;d otherwise never see. Watching rows also gained a &ldquo;Going&rdquo; toggle that carries across devices once you&rsquo;ve actually got tickets. Pulled forward ahead of Phase 10 at the owner&rsquo;s request, the same way Phases 4 and 9 were. <a href="/concert-radar.html">Open Concert Radar &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="phase phase--live" id="phase-12">
+    <div class="phase__rail">12</div>
+    <div class="phase__body">
+      <div class="phase__head">
+        <h3 class="phase__name">Checks that stop crying wolf</h3>
+        <span class="phase__status phase__status--live">Live</span>
+      </div>
+      <p class="phase__focus">A failed check now means something is wrong</p>
+      <p class="phase__covers">Shipped 2026-12-07. The weekly check that compares the live pages with the repo had failed every week since 2026-08-31, while the site was current all along. Netlify changes internal links as it serves a page. It drops &ldquo;.html&rdquo; (fixed 2026-11-25) and switches the link to single quotes (fixed 2026-12-01). The check now allows for both and an offline test proves it. Nightly backups had a quieter fault. GitHub often starts the job hours late, after midnight UTC, so a late run could overwrite the night before; there is no backup for 2026-12-04 because of it. Each backup is now named for the night it covers and never replaces another night&rsquo;s file. Last, scheduled checks stopped opening issues and sending emails. Each one writes pass or fail to a small status file that the daily sites brief reads.</p>
+    </div>
+  </section>
+
+  <section class="phase phase--future" id="phase-7a">
+    <div class="phase__rail">7a</div>
+    <div class="phase__body">
+      <div class="phase__head">
+        <h3 class="phase__name">Add a record from the phone</h3>
+        <span class="phase__status phase__status--future">Future</span>
+      </div>
+      <p class="phase__focus">Photo to Claude, one tap, record saved</p>
+      <p class="phase__covers">Adding a record today takes three steps: send a photo to Claude, get a draft back, and paste it into the Add page. This phase removes the paste. Claude returns a link that opens the Add page with the draft already filled in. One look, one tap, and it saves behind the edit key. The draft travels in the part of a link that never reaches the server, and the edit key never passes through a chat. This replaces the old plan for a native camera app, which would mean a second codebase for one screen. The hard part is length: a batch of records makes a very long link, so a batch may still need the paste.</p>
+    </div>
+  </section>
+
+  <section class="phase phase--future" id="phase-13">
+    <div class="phase__rail">13</div>
+    <div class="phase__body">
+      <div class="phase__head">
+        <h3 class="phase__name">New shows in the morning brief</h3>
+        <span class="phase__status phase__status--future">Future</span>
+      </div>
+      <p class="phase__focus">Hear about a show near you without opening the page</p>
+      <p class="phase__covers">Concert Radar finds new dates for watched artists, but you see them only when you open the page. The weekly sweep could add one line per new match near Berkeley to the status file from phase 12, so the daily brief names it. No email and no new account. It touches nothing on the Travel Intelligence side.</p>
     </div>
   </section>
 
