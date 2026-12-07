@@ -303,17 +303,18 @@ if (latest) {
     }
   }
 
-  // The weekly price refresh is the one job with no repo artifact: it lives
-  // in Susan's own Claude scheduled tasks, and both pages say so ("lives
-  // outside the repository", "the one job still run by a Claude scheduled
-  // task"). If a Discogs refresh ever lands in a workflow, those sentences
-  // become wrong, and nothing else here would notice.
+  // The price refresh is the one job with no repo artifact: it runs in a
+  // Claude session when Susan asks (the weekly scheduled task was retired
+  // 2026-11-25), and both pages say so ("lives outside the repository",
+  // "the one job run by a Claude session, on request"). If a Discogs refresh
+  // ever lands in a workflow, those sentences become wrong, and nothing else
+  // here would notice.
   for (const workflowFile of readdirSync(".github/workflows").filter((f) => /\.ya?ml$/.test(f))) {
     const yml = readFileSync(`.github/workflows/${workflowFile}`, "utf8");
     if (/discogs/i.test(yml)) {
       failures.push(
         `.github/workflows/${workflowFile} mentions Discogs, so the price pull may now run in Actions. ` +
-          "guide.html and about.html both describe it as the one job living outside this repo, in a Claude scheduled task — recheck both.",
+          "guide.html and about.html both describe it as the one job living outside this repo, run by a Claude session on request — recheck both.",
       );
     }
   }

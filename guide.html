@@ -74,7 +74,7 @@
       <strong>Cowork</strong> maintains, working on files and a browser; it
       shipped this very page without a terminal session ever opening.
       <strong>Scheduled tasks</strong> repeat what no one should have to
-      remember, like the weekly price refresh. The jobs that need no browser
+      remember, like a daily review of every site's health. The jobs that need no browser
       moved on to GitHub Actions, so they don't wait on a machine being
       awake: the daily backup, the Monday health check.
     </p>
@@ -111,7 +111,7 @@
         <p class="mode-card__name">Scheduled tasks</p>
         <p class="mode-card__role">Repeat</p>
         <ul>
-          <li>Weekly price refresh</li>
+          <li>Daily site review</li>
           <li>Daily backup, in Actions</li>
           <li>Monday health check, in Actions</li>
         </ul>
@@ -170,9 +170,11 @@
       items, not designing the schema.
     </p>
 
-    <h2 id="step-03"><span class="article__num">03</span>Pull real market prices, on a schedule</h2>
+    <h2 id="step-03"><span class="article__num">03</span>Pull real market prices from a real source</h2>
     <p>
-      A scheduled task runs weekly, on Mondays. It pulls prices from a
+      A Claude session runs the price pull when Susan asks for one. Until
+      25 November 2026 a scheduled task ran it every Monday; she retired it
+      in favour of one daily review across her sites. It pulls prices from a
       real source for the category (Discogs here; eBay's sold listings
       do the same job for most other collecting categories) and logs a
       low, median, and high figure. It is not unattended, and it is the one
@@ -256,9 +258,9 @@
       in <strong>GitHub Actions</strong> instead: the daily catalog and
       watching-list backups, the Sunday sweep that caches upcoming shows,
       the Monday health check. None of them holds a credential of its own,
-      and none waits on anyone's computer being switched on. Only the weekly
+      and none waits on anyone's computer being switched on. Only the
       price pull stays outside all of it, because it needs a real browser
-      session. Every piece runs on a free tier.
+      session, so it runs when Susan asks for it. Every piece runs on a free tier.
       Nothing is irreplaceable.
     </p>
 
@@ -316,7 +318,7 @@
       </svg>
       <figcaption style="font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8a8172; margin-top:8px;">
         The full system. Solid arrows carry code; dashed arrows move or verify data.
-        The weekly price pull is the one job still run by a Claude scheduled task.
+        The price pull is the one job run by a Claude session, on request.
       </figcaption>
     </figure>
 

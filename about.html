@@ -68,7 +68,7 @@
          total comes back, or if the script renders anything other than what
          the newest backup adds up to. -->
     <div class="stat-tile"><span class="stat-tile__num"><span data-live="value-approx">–</span></span><span class="stat-tile__label">collection value (USD)</span></div>
-    <div class="stat-tile"><span class="stat-tile__num">Mon</span><span class="stat-tile__label">weekly price refresh</span></div>
+    <div class="stat-tile"><span class="stat-tile__num">Daily</span><span class="stat-tile__label">catalog backup</span></div>
   </div>
 
   <h2><span class="article__num">01</span>What it is</h2>
@@ -83,9 +83,10 @@
     Each record is enriched with Discogs data: accurate pressing ID, marketplace prices
     (low, median, high from sales history), community ownership and wishlist counts,
     and ratings. The lowest price refreshes on demand, one record at a time. There's
-    no bulk button on the page. A weekly automated pass calls that same single-record
-    refresh across the whole catalog, so every record still reprices at least once a
-    week without a visit. Median and high prices come from a browser-based lookup, since
+    no bulk button on the page. A full-catalog refresh calls that same single-record
+    refresh for every record, and runs when Susan asks for one. Until 25 November 2026
+    it ran every Monday as a scheduled task; she retired that in favour of one daily
+    review across her sites. Median and high prices come from a browser-based lookup, since
     Discogs blocks automated requests for that data; refreshing the low price
     never overwrites them.
   </p>
@@ -106,7 +107,7 @@
     </div>
     <div class="page-card">
       <p class="page-card__title">Wishlist</p>
-      <p class="page-card__desc">Records not yet owned. Prices refresh every Monday. Adding or removing one needs the edit key.</p>
+      <p class="page-card__desc">Records not yet owned. Prices refresh on request. Adding or removing one needs the edit key.</p>
     </div>
     <div class="page-card">
       <p class="page-card__title">Concert Radar</p>
@@ -195,16 +196,16 @@
 
   <h2><span class="article__num">05</span>Wishlist</h2>
   <p>
-    A separate hunt list at <a href="/wishlist.html">/wishlist.html</a>, kept apart from the collection. Add a record by hand; its cover art and Discogs reference get looked up for you. The rest arrive on their own: a weekly sync reads the owner&rsquo;s most-played Spotify albums, keeps only the ones that exist on vinyl, and skips anything already owned. That same sync reads the owner&rsquo;s Amazon cart, and never changes it.
+    A separate hunt list at <a href="/wishlist.html">/wishlist.html</a>, kept apart from the collection. Add a record by hand; its cover art and Discogs reference get looked up for you. The rest arrive through a sync, run on request: it reads the owner&rsquo;s most-played Spotify albums, keeps only the ones that exist on vinyl, and skips anything already owned. That same sync reads the owner&rsquo;s Amazon cart, and never changes it.
   </p>
   <p>
-    Each row shows the album art, the current asking price or Discogs&rsquo; median sale price, and a link to current listings. A brand-new item shows no price at all until the following Monday's scout run.
+    Each row shows the album art, the current asking price or Discogs&rsquo; median sale price, and a link to current listings. A brand-new item shows no price at all until the next price refresh.
   </p>
   <p>
     Adding and removing items needs the same edit key as the collection. The browser remembers it after one entry, so it costs one entry per device rather than one per visit (2026-08-06). Before that the list was open to anyone with the link, because re-typing a key on mobile every session wasn't worth it for a list used this casually. Remembering the key closed the gap without bringing the friction back.
   </p>
   <p>
-    The weekly scout refreshes prices. Nothing is auto-removed, and anything deleted by hand is never auto-re-added.
+    A price refresh, run on request, updates the prices. Nothing is auto-removed, and anything deleted by hand is never auto-re-added.
   </p>
   <p>
     Sorting is deliberately literal. The default puts the cheapest item first, a chip flips that to most expensive first, and a separate control sorts A to Z instead. Every row carries a discount badge whenever the current ask sits below the historical median, in any sort. An earlier version scored each item on a blend of discount and waiting time; it lasted a day. Two sorts that each do exactly what their label says turned out to be worth more. See <a href="/roadmap.html#phase-9">Phase 9</a>.

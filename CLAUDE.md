@@ -215,7 +215,7 @@ touched by the current change — staleness accumulates precisely in the docs
 nobody thought to check. Fix drift found in ANY of them as part of the same
 pass, not just the one that prompted the ask.
 
-**This is now also automated, not just a rule for live sessions.** The
+**This was also automated, not just a rule for live sessions, until 2026-11-25** (the scheduled task is retired; see the next section). The
 external `weekly-vinyl-median-refresh` scheduled task (Mondays ~9:08am, lives
 outside this repo in Susan's Claude app — see PROJECT.md v20) gained a new
 **Job E — code & data health checks** on 2026-07-12: a cache-bust drift check
@@ -230,6 +230,8 @@ one. If a Monday report ever says a doc wasn't fully read, that's the
 automation degrading, not an acceptable shortcut — flag it if noticed.
 
 ## Weekly automation (external, Jobs A-E)
+
+**Retired 2026-11-25.** Susan deleted the `weekly-vinyl-median-refresh` scheduled task along with her other older site routines. Prices, the Spotify and Amazon wishlist sync and the doc reconcile now run only when she asks, in a Claude session on her Mac with her browser. The only site routine is the read-only daily sites brief. Jobs A to E below are kept as the spec for that on-request run.
 
 This section is new (2026-07-20) — a consolidated, current-state reference
 for the external `weekly-vinyl-median-refresh` scheduled task (Mondays
@@ -498,3 +500,4 @@ PROJECT.md (v57), this file.
 
 - 2026-12-07: Backups are named for the slot they cover, not the day they ran (PROJECT.md v62). Cause: GitHub starts backup-catalog.yml (cron 18:05 UTC) 4 to 15 hours late, often after midnight UTC, and the script named the file by the UTC run date. The 4 Dec run started 00:51 UTC on 5 Dec and wrote 2026-12-05.json; the 5 Dec run (23:58 UTC) overwrote it, so no 4 Dec backup exists. Same pattern on 11-20 and 11-28; the watching backup had it too. Fix: netlify/lib/backup-night.mjs (pure) names a snapshot for the UTC date of the latest slot at or before the run starts and writes it as `covers_night`. A writer replaces a file only for the same slot. An old-rule file at the target name that covers another slot is moved to its own name by the Actions scripts (the workflows stage the move), or makes the manual Netlify /api/backup and /api/backup-watching fail loudly. The first scheduled run after merge should move 2026-12-07.json (written 00:06 UTC, so it covers 6 Dec) to 2026-12-06.json. If you move a backup cron, change the slot time in backup-night.mjs too: scripts/test-backup-night.mjs fails until they match. `BACKUP_NOW` in the two scripts is a test hook only. Old files keep their run-date names. check-freshness and check-content-drift need no change: they sort by name and a slot name is never later than the run date.
 - 2026-12-07: Scheduled checks report to the daily brief, not by email (PROJECT.md v63). Every scheduled workflow wraps its check step in `node scripts/record-check.mjs run --check NAME --every HOURS -- CMD`, marks the check job `continue-on-error`, and hands its result to a `record-status` job (contents: write) that writes checks.json on the orphan `check-status` branch. Read it at https://raw.githubusercontent.com/snesbitt/vinyl-scout/check-status/checks.json: a check is a problem when `result` is not `pass` or it is older than `stale_after_hours`. Never add `gh issue create`, `issues: write` or a "fail the job" step to a scheduled workflow: scripts/test-record-check.mjs fails if you do. Tests on push and pull_request still fail red. Never merge `check-status` into main or deploy it.
+- 2026-12-07: Pages no longer promise a weekly price refresh (the scheduled task was retired 2026-11-25). about.html's third stat tile now reads Daily / catalog backup; about.html, wishlist.html and guide.html say prices and the Spotify sync run on request; check-content-drift's Discogs-in-Actions guard names the new wording. PROJECT.md's Phase 3 spec still says "weekly scout" as history; the charter version is unchanged here (the roadmap pass takes it to v64).
