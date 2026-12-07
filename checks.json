@@ -3,16 +3,20 @@
     "tests": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-07T16:53:08.867Z",
+      "checked_at": "2026-12-07T16:54:01.647Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-07T16:53:08.867Z",
+      "last_pass_at": "2026-12-07T16:54:01.647Z",
       "trigger": "push",
       "workflow": "Tests",
       "job": "test",
-      "commit": "e910bd6",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/47871812268",
+      "commit": "2728454",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/47872001999",
       "history": [
+        {
+          "at": "2026-12-07T16:54:01.647Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-07T16:53:08.867Z",
           "result": "pass"
@@ -27,5 +31,5 @@
   "schema": 1,
   "repo": "snesbitt/vinyl-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-07T16:53:08.867Z"
+  "updated_at": "2026-12-07T16:54:01.647Z"
 }
