@@ -1,20 +1,7 @@
 {
   "shows": [
     {
-      "id": "seatgeek-18085147",
-      "artist": "The Neighbourhood",
-      "title": "The Neighbourhood",
-      "venue": "Bill Graham Civic Auditorium",
-      "city": "San Francisco, CA",
-      "date": "2026-12-02",
-      "dateLabel": "Wed, Dec 2, 2026",
-      "source": "SeatGeek",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://seatgeek.com/the-neighbourhood-tickets/san-francisco-california-bill-graham-civic-auditorium-2026-12-02-7-30-pm/concert/18085147"
-    },
-    {
-      "id": "venue-sweetwater-7-2026-12-13",
+      "id": "venue-sweetwater-3-2026-12-13",
       "artist": "The Rock and Roll Playhouse plays: Music of Bob Marley + More for Kids",
       "title": "The Rock and Roll Playhouse plays: Music of Bob Marley + More for Kids",
       "venue": "Sweetwater Music Hall",
@@ -27,9 +14,9 @@
       "url": "https://sweetwatermusichall.org/event/the-rock-and-roll-playhouse-plays-music-of-bob-marley-more-for-kids-3/sweetwater-music-hall/mill-valley-california/"
     },
     {
-      "id": "venue-uctheatre-6-2026-12-31",
-      "artist": "Steel Pulse (New Years Eve) Reggae Against Racism Tour",
-      "title": "Steel Pulse (New Years Eve) Reggae Against Racism Tour",
+      "id": "venue-uctheatre-4-2026-12-31",
+      "artist": "Steel Pulse NYE 26/27 Reggae Against Racism Tour",
+      "title": "Steel Pulse NYE 26/27 Reggae Against Racism Tour",
       "venue": "The UC Theatre",
       "city": "Berkeley, CA",
       "date": "2026-12-31",
@@ -40,7 +27,7 @@
       "url": "https://www.theuctheatre.org/events"
     },
     {
-      "id": "venue-gamh-23-2027-01-17",
+      "id": "venue-gamh-22-2027-01-17",
       "artist": "Thomas Lennon & Friends Sing The Smiths",
       "title": "Thomas Lennon & Friends Sing The Smiths",
       "venue": "Great American Music Hall",
@@ -53,30 +40,17 @@
       "url": "https://wl.seetickets.us/event/thomas-lennon-and-friends-sing-the-smiths/710737?afflky=GreatAmericanMusicHall"
     },
     {
-      "id": "seatgeek-18516208",
-      "artist": "Pink Martini",
-      "title": "Pink Martini with the San Francisco Symphony",
-      "venue": "Louise M. Davies Symphony Hall",
+      "id": "venue-gamh-50-2027-03-05",
+      "artist": "Fleetwood Macramé",
+      "title": "Fleetwood Macramé",
+      "venue": "Great American Music Hall",
       "city": "San Francisco, CA",
-      "date": "2026-12-02",
-      "dateLabel": "Wed, Dec 2, 2026",
-      "source": "SeatGeek",
+      "date": "2027-03-05",
+      "dateLabel": "Fri, Mar 5, 2027",
+      "source": "Venue: Great American Music Hall",
       "priceLow": null,
       "priceHigh": null,
-      "url": "https://seatgeek.com/pink-martini-tickets/san-francisco-california-louise-m-davies-symphony-hall-2026-12-02-7-30-pm/concert/18516208"
-    },
-    {
-      "id": "jambase-jambase:16633412",
-      "artist": "Pink Martini",
-      "title": "Pink Martini at Mondavi Center for the Performing Arts",
-      "venue": "Mondavi Center for the Performing Arts",
-      "city": "Davis, CA",
-      "date": "2026-12-05",
-      "dateLabel": "Sat, Dec 5, 2026",
-      "source": "JamBase",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "http://www.mondaviarts.org/?utm_source=jambase"
+      "url": "https://wl.seetickets.us/event/fleetwood-macrame/713555?afflky=GreatAmericanMusicHall"
     },
     {
       "id": "seatgeek-18364139",
@@ -116,6 +90,19 @@
       "priceLow": null,
       "priceHigh": null,
       "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/82462098/mindi-abair-christmas-show-tue122226-oakland-yoshis?utm_source=jambase"
+    },
+    {
+      "id": "seatgeek-19014213",
+      "artist": "Thievery Corporation",
+      "title": "Thievery Corporation",
+      "venue": "The Independent",
+      "city": "San Francisco, CA",
+      "date": "2026-12-30",
+      "dateLabel": "Wed, Dec 30, 2026",
+      "source": "SeatGeek",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://seatgeek.com/thievery-corporation-tickets/san-francisco-california-the-independent-2026-12-30-9-pm/concert/19014213"
     },
     {
       "id": "jambase-jambase:17262088",
@@ -183,6 +170,32 @@
       "url": "https://www.prekindle.com/promo/id/-2852527948967745074?utm_source=jambase"
     },
     {
+      "id": "jambase-jambase:17555856",
+      "artist": "AIROD",
+      "title": "AIROD at Halcyon",
+      "venue": "Halcyon",
+      "city": "San Francisco, CA",
+      "date": "2027-01-08",
+      "dateLabel": "Fri, Jan 8, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://link.dice.fm/aeef3470515b?utm_source=jambase"
+    },
+    {
+      "id": "jambase-jambase:17519230",
+      "artist": "Black Rave Culture",
+      "title": "Black Rave Culture at Audio SF",
+      "venue": "Audio SF",
+      "city": "San Francisco, CA",
+      "date": "2027-01-15",
+      "dateLabel": "Fri, Jan 15, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzExOTU4OjE4/clickthru?utm_source=jambase"
+    },
+    {
       "id": "jambase-jambase:17489409",
       "artist": "Rin",
       "title": "Rin at The Independent",
@@ -246,6 +259,19 @@
       "priceLow": null,
       "priceHigh": null,
       "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzEwOTU2OjE4/clickthru?utm_source=jambase"
+    },
+    {
+      "id": "jambase-jambase:17517277",
+      "artist": "Garden Grove – A Sublime Experience",
+      "title": "Garden Grove - A Sublime Experience at Historic BAL Theatre",
+      "venue": "Historic BAL Theatre",
+      "city": "San Leandro, CA",
+      "date": "2027-04-02",
+      "dateLabel": "Fri, Apr 2, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://ticketmaster.evyy.net/c/252938/271177/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fultimate-sublime-tribute-concert-san-leandro-california-04-02-2027%2Fevent%2F1C006579CFC0D140&utm_medium=affiliate&utm_source=jambase"
     },
     {
       "id": "jambase-jambase:17428748",
@@ -441,22 +467,9 @@
       "priceLow": null,
       "priceHigh": null,
       "url": "https://seatgeek.com/san-francisco-opera-tickets/opera/2027-07-02-7-30-pm/18557020"
-    },
-    {
-      "id": "seatgeek-18690618",
-      "artist": "Pink Martini",
-      "title": "Pink Martini",
-      "venue": "Mondavi Center UC Davis",
-      "city": "Davis, CA",
-      "date": "2026-12-05",
-      "dateLabel": "Sat, Dec 5, 2026",
-      "source": "SeatGeek",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://seatgeek.com/pink-martini-tickets/davis-california-mondavi-center-uc-davis-1-2026-12-05-7-30-pm/concert/18690618"
     }
   ],
   "artistCount": 216,
-  "at": 1796001125726,
+  "at": 1796605432195,
   "source": "github-actions"
 }
