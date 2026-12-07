@@ -30,6 +30,13 @@ name: Daily catalog backup
 
 # 2026-10-28: moved from 09:05 UTC to 18:05 UTC so no run starts before 10 am
 # Pacific all year (18:05 UTC is 10:05 PST and 11:05 PDT).
+# 2026-12-07: GitHub starts this job hours late (4 to 15 hours in the
+# November and December history), often after midnight UTC. The snapshot
+# is now named for the slot it covers, the UTC date of the latest 18:05
+# slot at or before the run starts, not the date the run started, so a late
+# run can no longer take the next day's name and overwrite it. If you move
+# the cron, change the slot time in netlify/lib/backup-night.mjs too;
+# scripts/test-backup-night.mjs fails until the two match.
 on:
   schedule:
     - cron: "5 18 * * *"
@@ -58,11 +65,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add "${{ steps.backup.outputs.backup_path }}"
+          # A file written under the old run-date rule for another slot is
+          # moved to its own slot's name, never overwritten (2026-12-07,
+          # netlify/lib/backup-night.mjs). Stage every moved copy too.
+          RELOCATED="${{ steps.backup.outputs.relocated_to }}"
+          if [ -n "$RELOCATED" ]; then git add $RELOCATED; fi  # space-separated list
           if git diff --cached --quiet; then
             echo "No changes to commit (catalog snapshot for today already matches, or this is a same-day re-run)."
             exit 0
           fi
-          git commit -m "backup: ${{ steps.backup.outputs.backup_path }} (${{ steps.backup.outputs.record_count }} records, via GitHub Actions)"
+          MSG="backup: ${{ steps.backup.outputs.backup_path }} (${{ steps.backup.outputs.record_count }} records, via GitHub Actions)"
+          if [ -n "$RELOCATED" ]; then MSG="$MSG; moved earlier files to: $RELOCATED"; fi
+          git commit -m "$MSG"
 
           # Push, and if main moved since checkout, rebase onto the latest
           # main and retry -- see this file's 2026-09-14 header note.

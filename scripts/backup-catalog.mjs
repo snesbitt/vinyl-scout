@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/backup-catalog.mjs
-// version: 1
+// version: 2
 //
 // GitHub Actions-native replacement for netlify/functions/backup.mjs +
 // netlify/lib/run-backup.mjs, added 2026-08-09 per
@@ -35,8 +35,18 @@
 //   - Fails loudly (non-zero exit) on a bad fetch or empty response, so a
 //     broken run shows up red in the Actions tab instead of silently
 //     writing an empty/wrong snapshot over a good one.
+//
+// v2 (2026-12-07): the file is named for the slot it covers, not the UTC
+// date the run started, and a file for another slot is never overwritten.
+// GitHub starts this job hours late, often after midnight UTC, so the old
+// run-date name let the 4 Dec run take 2026-12-05.json and the 5 Dec run
+// overwrite it. Rule and reasons: netlify/lib/backup-night.mjs.
+
+import { existsSync, readFileSync } from 'node:fs';
+import { CATALOG_SLOT_UTC as SLOT, nightFor, planBackupWrite } from '../netlify/lib/backup-night.mjs';
 
 const SITE_URL = process.env.BACKUP_SITE_URL || 'https://vinylscout.org';
+const BACKUP_DIR = process.env.BACKUP_DIR || 'backups';
 
 async function main() {
   const res = await fetch(SITE_URL + '/api/records');
@@ -57,27 +67,43 @@ async function main() {
 
   records.sort((a, b) => (a.id || '').localeCompare(b.id || ''));
 
-  const startedAt = new Date().toISOString();
-  const today = startedAt.slice(0, 10);
+  // BACKUP_NOW is for scripts/test-backup-night.mjs only; never set it in a workflow.
+  const startedAt = (process.env.BACKUP_NOW ? new Date(process.env.BACKUP_NOW) : new Date()).toISOString();
+  const night = nightFor(startedAt, SLOT);
   const snapshot = {
     snapshot_at: startedAt,
+    covers_night: night,
     record_count: records.length,
     records: records,
     source: 'github-actions', // distinguishes these snapshots from the older Netlify-scheduled ones, in case both ever coexist during the migration window
   };
 
   const fs = await import('node:fs/promises');
-  const path = 'backups/' + today + '.json';
+  const path = BACKUP_DIR + '/' + night + '.json';
+  const fileFor = (name) => BACKUP_DIR + '/' + name + '.json';
+  const plan = planBackupWrite({
+    night,
+    slotUtc: SLOT,
+    readExisting: (name) => (existsSync(fileFor(name)) ? JSON.parse(readFileSync(fileFor(name), 'utf-8')) : null),
+  });
+  const relocated = [];
+  for (const move of plan.moves) {
+    if (existsSync(fileFor(move.to))) throw new Error('internal: ' + fileFor(move.to) + ' appeared mid-move; stopping');
+    await fs.rename(fileFor(move.from), fileFor(move.to));
+    relocated.push(fileFor(move.to));
+    console.log('backup-catalog.mjs: moved ' + fileFor(move.from) + ' to ' + fileFor(move.to) + ' (it covered ' + move.to + ')');
+  }
+  const relocatedTo = relocated.join(' ');
   await fs.writeFile(path, JSON.stringify(snapshot, null, 2) + '\n', 'utf-8');
 
-  console.log('backup-catalog.mjs: wrote ' + path + ' (' + records.length + ' records)');
+  console.log('backup-catalog.mjs: wrote ' + path + ' for ' + night + ' (' + records.length + ' records, ' + plan.action + ')');
 
   // Emit a value the workflow's next step can pick up via GITHUB_OUTPUT,
   // so the workflow can skip the commit entirely if nothing changed
   // (git diff will be empty on a day the catalog genuinely didn't change).
   const ghOutput = process.env.GITHUB_OUTPUT;
   if (ghOutput) {
-    await fs.appendFile(ghOutput, 'backup_path=' + path + '\nrecord_count=' + records.length + '\n', 'utf-8');
+    await fs.appendFile(ghOutput, 'backup_path=' + path + '\nrecord_count=' + records.length + '\nnight=' + night + '\nrelocated_to=' + relocatedTo + '\n', 'utf-8');
   }
 }
 
