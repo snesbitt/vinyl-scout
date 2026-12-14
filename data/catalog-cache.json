@@ -1,20 +1,20 @@
 {
   "shows": [
     {
-      "id": "venue-sweetwater-3-2026-12-13",
-      "artist": "The Rock and Roll Playhouse plays: Music of Bob Marley + More for Kids",
-      "title": "The Rock and Roll Playhouse plays: Music of Bob Marley + More for Kids",
-      "venue": "Sweetwater Music Hall",
-      "city": "Mill Valley, CA",
-      "date": "2026-12-13",
-      "dateLabel": "Sun, Dec 13, 2026",
-      "source": "Venue: Sweetwater Music Hall",
+      "id": "jambase-jambase:17602232",
+      "artist": "Scientist",
+      "title": "Scientist at The Chapel",
+      "venue": "The Chapel",
+      "city": "San Francisco, CA",
+      "date": "2026-12-30",
+      "dateLabel": "Wed, Dec 30, 2026",
+      "source": "JamBase",
       "priceLow": null,
       "priceHigh": null,
-      "url": "https://sweetwatermusichall.org/event/the-rock-and-roll-playhouse-plays-music-of-bob-marley-more-for-kids-3/sweetwater-music-hall/mill-valley-california/"
+      "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzE0NDM0OjE4/clickthru?utm_source=jambase"
     },
     {
-      "id": "venue-uctheatre-4-2026-12-31",
+      "id": "venue-uctheatre-2-2026-12-31",
       "artist": "Steel Pulse NYE 26/27 Reggae Against Racism Tour",
       "title": "Steel Pulse NYE 26/27 Reggae Against Racism Tour",
       "venue": "The UC Theatre",
@@ -27,7 +27,7 @@
       "url": "https://www.theuctheatre.org/events"
     },
     {
-      "id": "venue-gamh-22-2027-01-17",
+      "id": "venue-gamh-19-2027-01-17",
       "artist": "Thomas Lennon & Friends Sing The Smiths",
       "title": "Thomas Lennon & Friends Sing The Smiths",
       "venue": "Great American Music Hall",
@@ -40,43 +40,17 @@
       "url": "https://wl.seetickets.us/event/thomas-lennon-and-friends-sing-the-smiths/710737?afflky=GreatAmericanMusicHall"
     },
     {
-      "id": "venue-gamh-50-2027-03-05",
+      "id": "jambase-jambase:17568368",
       "artist": "Fleetwood Macramé",
-      "title": "Fleetwood Macramé",
+      "title": "Fleetwood Macramé at Great American Music Hall",
       "venue": "Great American Music Hall",
       "city": "San Francisco, CA",
       "date": "2027-03-05",
       "dateLabel": "Fri, Mar 5, 2027",
-      "source": "Venue: Great American Music Hall",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://wl.seetickets.us/event/fleetwood-macrame/713555?afflky=GreatAmericanMusicHall"
-    },
-    {
-      "id": "seatgeek-18364139",
-      "artist": "Pink Martini",
-      "title": "Pink Martini",
-      "venue": "Luther Burbank Center for the Arts - Ruth Finley Person Theater",
-      "city": "Santa Rosa, CA",
-      "date": "2026-12-08",
-      "dateLabel": "Tue, Dec 8, 2026",
-      "source": "SeatGeek",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://seatgeek.com/pink-martini-tickets/santa-rosa-california-luther-burbank-center-for-the-arts-ruth-finley-person-theater-2026-12-08-7-30-pm/concert/18364139"
-    },
-    {
-      "id": "jambase-jambase:17060407",
-      "artist": "Goldie",
-      "title": "Goldie at Public Works (Main Room)",
-      "venue": "Public Works (Main Room)",
-      "city": "San Francisco, CA",
-      "date": "2026-12-12",
-      "dateLabel": "Sat, Dec 12, 2026",
       "source": "JamBase",
       "priceLow": null,
       "priceHigh": null,
-      "url": "https://www.eventbrite.com/e/2005057178997?aff=ebdijbjambase&utm_source=jambase"
+      "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzEzNTU1OjE4/clickthru?utm_source=jambase"
     },
     {
       "id": "jambase-jambase:16925777",
@@ -233,6 +207,32 @@
       "priceLow": null,
       "priceHigh": null,
       "url": "https://www.eventbrite.com/e/2005299388452?aff=ebdijbjambase&utm_source=jambase"
+    },
+    {
+      "id": "jambase-jambase:17603921",
+      "artist": "Antibalas",
+      "title": "Antibalas at Yoshi’s",
+      "venue": "Yoshi’s",
+      "city": "Oakland, CA",
+      "date": "2027-02-25",
+      "dateLabel": "Thu, Feb 25, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/43822608/antibalas-thu22527-oakland-yoshis?utm_source=jambase"
+    },
+    {
+      "id": "jambase-jambase:17603927",
+      "artist": "Antibalas",
+      "title": "Antibalas at Yoshi’s",
+      "venue": "Yoshi’s",
+      "city": "Oakland, CA",
+      "date": "2027-02-26",
+      "dateLabel": "Fri, Feb 26, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/54898616/antibalas-fri22627-oakland-yoshis?utm_source=jambase"
     },
     {
       "id": "jambase-jambase:17143339",
@@ -467,9 +467,22 @@
       "priceLow": null,
       "priceHigh": null,
       "url": "https://seatgeek.com/san-francisco-opera-tickets/opera/2027-07-02-7-30-pm/18557020"
+    },
+    {
+      "id": "seatgeek-19030868",
+      "artist": "Third Eye Blind",
+      "title": "Third Eye Blind and 311",
+      "venue": "Shoreline Amphitheatre",
+      "city": "Mountain View, CA",
+      "date": "2027-06-12",
+      "dateLabel": "Sat, Jun 12, 2027",
+      "source": "SeatGeek",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://seatgeek.com/third-eye-blind-tickets/mountain-view-california-shoreline-amphitheatre-2027-06-12-6-15-pm/concert/19030868"
     }
   ],
   "artistCount": 216,
-  "at": 1796605432195,
+  "at": 1797237142021,
   "source": "github-actions"
 }
