@@ -139,16 +139,20 @@
     "deploy-fresh": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-08T06:23:35.625Z",
+      "checked_at": "2026-12-15T14:36:35.733Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-08T06:23:35.625Z",
+      "last_pass_at": "2026-12-15T14:36:35.733Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "deploy-freshness",
-      "commit": "e3a0e61",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/48001760655",
+      "commit": "32e62ab",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/49564860871",
       "history": [
+        {
+          "at": "2026-12-15T14:36:35.733Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-08T06:23:35.625Z",
           "result": "pass"
@@ -205,16 +209,20 @@
     "tests": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-08T06:23:35.625Z",
+      "checked_at": "2026-12-15T14:36:35.733Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-08T06:23:35.625Z",
+      "last_pass_at": "2026-12-15T14:36:35.733Z",
       "trigger": "schedule",
       "workflow": "Tests",
       "job": "test",
-      "commit": "e3a0e61",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/48001760655",
+      "commit": "32e62ab",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/49564860871",
       "history": [
+        {
+          "at": "2026-12-15T14:36:35.733Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-08T06:23:35.625Z",
           "result": "pass"
@@ -241,5 +249,5 @@
   "schema": 1,
   "repo": "snesbitt/vinyl-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-15T14:17:05.378Z"
+  "updated_at": "2026-12-15T14:36:35.733Z"
 }
