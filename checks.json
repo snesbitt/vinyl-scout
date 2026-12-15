@@ -3,16 +3,20 @@
     "backup-catalog": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-14T07:43:24.433Z",
+      "checked_at": "2026-12-15T13:51:35.467Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-14T07:43:24.433Z",
+      "last_pass_at": "2026-12-15T13:51:35.467Z",
       "trigger": "schedule",
       "workflow": "Daily catalog backup",
       "job": "backup-catalog",
-      "commit": "2048da4",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/49237568996",
+      "commit": "a13bf90",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/49555588921",
       "history": [
+        {
+          "at": "2026-12-15T13:51:35.467Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-14T07:43:24.433Z",
           "result": "pass"
@@ -229,5 +233,5 @@
   "schema": 1,
   "repo": "snesbitt/vinyl-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-15T13:37:55.957Z"
+  "updated_at": "2026-12-15T13:51:35.467Z"
 }
