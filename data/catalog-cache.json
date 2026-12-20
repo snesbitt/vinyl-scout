@@ -1,6 +1,19 @@
 {
   "shows": [
     {
+      "id": "seatgeek-19014213",
+      "artist": "Thievery Corporation",
+      "title": "Thievery Corporation",
+      "venue": "The Independent",
+      "city": "San Francisco, CA",
+      "date": "2026-12-30",
+      "dateLabel": "Wed, Dec 30, 2026",
+      "source": "SeatGeek",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://seatgeek.com/thievery-corporation-tickets/san-francisco-california-the-independent-2026-12-30-9-pm/concert/19014213"
+    },
+    {
       "id": "jambase-jambase:17602232",
       "artist": "Scientist",
       "title": "Scientist at The Chapel",
@@ -14,7 +27,20 @@
       "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzE0NDM0OjE4/clickthru?utm_source=jambase"
     },
     {
-      "id": "venue-uctheatre-2-2026-12-31",
+      "id": "seatgeek-18740882",
+      "artist": "Thievery Corporation",
+      "title": "Thievery Corporation",
+      "venue": "The Independent",
+      "city": "San Francisco, CA",
+      "date": "2026-12-31",
+      "dateLabel": "Thu, Dec 31, 2026",
+      "source": "SeatGeek",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://seatgeek.com/thievery-corporation-tickets/san-francisco-california-the-independent-2026-12-31-9-pm/concert/18740882"
+    },
+    {
+      "id": "venue-uctheatre-0-2026-12-31",
       "artist": "Steel Pulse NYE 26/27 Reggae Against Racism Tour",
       "title": "Steel Pulse NYE 26/27 Reggae Against Racism Tour",
       "venue": "The UC Theatre",
@@ -27,7 +53,7 @@
       "url": "https://www.theuctheatre.org/events"
     },
     {
-      "id": "venue-gamh-19-2027-01-17",
+      "id": "venue-gamh-15-2027-01-17",
       "artist": "Thomas Lennon & Friends Sing The Smiths",
       "title": "Thomas Lennon & Friends Sing The Smiths",
       "venue": "Great American Music Hall",
@@ -66,19 +92,6 @@
       "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/82462098/mindi-abair-christmas-show-tue122226-oakland-yoshis?utm_source=jambase"
     },
     {
-      "id": "seatgeek-19014213",
-      "artist": "Thievery Corporation",
-      "title": "Thievery Corporation",
-      "venue": "The Independent",
-      "city": "San Francisco, CA",
-      "date": "2026-12-30",
-      "dateLabel": "Wed, Dec 30, 2026",
-      "source": "SeatGeek",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://seatgeek.com/thievery-corporation-tickets/san-francisco-california-the-independent-2026-12-30-9-pm/concert/19014213"
-    },
-    {
       "id": "jambase-jambase:17262088",
       "artist": "Fleetwood Macramé",
       "title": "Fleetwood Macramé at Ivy Room",
@@ -90,19 +103,6 @@
       "priceLow": null,
       "priceHigh": null,
       "url": "https://tickets.venuepilot.com/e/fleetwood-macrame-bf9056?utm_source=jambase"
-    },
-    {
-      "id": "seatgeek-18740882",
-      "artist": "Thievery Corporation",
-      "title": "Thievery Corporation",
-      "venue": "The Independent",
-      "city": "San Francisco, CA",
-      "date": "2026-12-31",
-      "dateLabel": "Thu, Dec 31, 2026",
-      "source": "SeatGeek",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://seatgeek.com/thievery-corporation-tickets/san-francisco-california-the-independent-2026-12-31-9-pm/concert/18740882"
     },
     {
       "id": "seatgeek-18532597",
@@ -209,30 +209,30 @@
       "url": "https://www.eventbrite.com/e/2005299388452?aff=ebdijbjambase&utm_source=jambase"
     },
     {
-      "id": "jambase-jambase:17603921",
+      "id": "seatgeek-19073449",
       "artist": "Antibalas",
-      "title": "Antibalas at Yoshi’s",
-      "venue": "Yoshi’s",
+      "title": "Antibalas",
+      "venue": "Yoshi's - Oakland",
       "city": "Oakland, CA",
       "date": "2027-02-25",
       "dateLabel": "Thu, Feb 25, 2027",
-      "source": "JamBase",
+      "source": "SeatGeek",
       "priceLow": null,
       "priceHigh": null,
-      "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/43822608/antibalas-thu22527-oakland-yoshis?utm_source=jambase"
+      "url": "https://seatgeek.com/antibalas-tickets/oakland-california-yoshi-s-oakland-1-2027-02-25-7-30-pm/concert/19073449"
     },
     {
-      "id": "jambase-jambase:17603927",
+      "id": "seatgeek-19073450",
       "artist": "Antibalas",
-      "title": "Antibalas at Yoshi’s",
-      "venue": "Yoshi’s",
+      "title": "Antibalas",
+      "venue": "Yoshi's - Oakland",
       "city": "Oakland, CA",
       "date": "2027-02-26",
       "dateLabel": "Fri, Feb 26, 2027",
-      "source": "JamBase",
+      "source": "SeatGeek",
       "priceLow": null,
       "priceHigh": null,
-      "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/54898616/antibalas-fri22627-oakland-yoshis?utm_source=jambase"
+      "url": "https://seatgeek.com/antibalas-tickets/oakland-california-yoshi-s-oakland-1-2027-02-26-9-30-pm/concert/19073450"
     },
     {
       "id": "jambase-jambase:17143339",
@@ -365,6 +365,19 @@
       "url": "https://ticketmaster.evyy.net/c/252938/271177/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fgoldie-boutilier-the-godmother-tour-san-francisco-california-05-08-2027%2Fevent%2F1C00656A9518ACAC&utm_medium=affiliate&utm_source=jambase"
     },
     {
+      "id": "jambase-jambase:16323751",
+      "artist": "The Airborne Toxic Event",
+      "title": "The Airborne Toxic Event at The Guild Theatre",
+      "venue": "The Guild Theatre",
+      "city": "Menlo Park, CA",
+      "date": "2027-06-18",
+      "dateLabel": "Fri, Jun 18, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://app.opendate.io/e/the-airborne-toxic-event-20-year-anniversary-tour-september-25-2026-689914?utm_source=jambase"
+    },
+    {
       "id": "seatgeek-18557005",
       "artist": "San Francisco Opera",
       "title": "San Francisco Opera - Tosca",
@@ -483,6 +496,6 @@
     }
   ],
   "artistCount": 216,
-  "at": 1797237142021,
+  "at": 1797804773483,
   "source": "github-actions"
 }
