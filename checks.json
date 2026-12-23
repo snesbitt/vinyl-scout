@@ -74,16 +74,20 @@
     "backup-watching": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-22T22:59:36.167Z",
+      "checked_at": "2026-12-23T22:52:02.103Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-22T22:59:36.167Z",
+      "last_pass_at": "2026-12-23T22:52:02.103Z",
       "trigger": "schedule",
       "workflow": "Daily watching-list backup",
       "job": "backup-watching",
-      "commit": "cbc05aa",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/51192364713",
+      "commit": "23c3480",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/51457438945",
       "history": [
+        {
+          "at": "2026-12-23T22:52:02.103Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-22T22:59:36.167Z",
           "result": "pass"
@@ -134,10 +138,6 @@
         },
         {
           "at": "2026-12-11T09:10:57.808Z",
-          "result": "pass"
-        },
-        {
-          "at": "2026-12-10T07:35:53.239Z",
           "result": "pass"
         }
       ]
@@ -337,5 +337,5 @@
   "schema": 1,
   "repo": "snesbitt/vinyl-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-23T22:49:55.915Z"
+  "updated_at": "2026-12-23T22:52:02.103Z"
 }
