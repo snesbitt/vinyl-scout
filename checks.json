@@ -222,16 +222,20 @@
     "freshness": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-26T22:14:07.610Z",
+      "checked_at": "2026-12-27T22:33:50.811Z",
       "every_hours": 24,
       "stale_after_hours": 48,
-      "last_pass_at": "2026-12-26T22:14:07.610Z",
+      "last_pass_at": "2026-12-27T22:33:50.811Z",
       "trigger": "schedule",
       "workflow": "Daily freshness check",
       "job": "freshness",
-      "commit": "88175ef",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/52016488478",
+      "commit": "a76b8a4",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/52181818612",
       "history": [
+        {
+          "at": "2026-12-27T22:33:50.811Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-26T22:14:07.610Z",
           "result": "pass"
@@ -283,10 +287,6 @@
         {
           "at": "2026-12-15T14:17:05.378Z",
           "result": "pass"
-        },
-        {
-          "at": "2026-12-14T08:06:34.860Z",
-          "result": "pass"
         }
       ]
     },
@@ -337,5 +337,5 @@
   "schema": 1,
   "repo": "snesbitt/vinyl-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-27T22:10:36.507Z"
+  "updated_at": "2026-12-27T22:33:50.811Z"
 }
