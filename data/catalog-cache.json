@@ -14,19 +14,6 @@
       "url": "https://seatgeek.com/thievery-corporation-tickets/san-francisco-california-the-independent-2026-12-30-9-pm/concert/19014213"
     },
     {
-      "id": "jambase-jambase:17602232",
-      "artist": "Scientist",
-      "title": "Scientist at The Chapel",
-      "venue": "The Chapel",
-      "city": "San Francisco, CA",
-      "date": "2026-12-30",
-      "dateLabel": "Wed, Dec 30, 2026",
-      "source": "JamBase",
-      "priceLow": null,
-      "priceHigh": null,
-      "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzE0NDM0OjE4/clickthru?utm_source=jambase"
-    },
-    {
       "id": "seatgeek-18740882",
       "artist": "Thievery Corporation",
       "title": "Thievery Corporation",
@@ -53,7 +40,7 @@
       "url": "https://www.theuctheatre.org/events"
     },
     {
-      "id": "venue-gamh-15-2027-01-17",
+      "id": "venue-gamh-10-2027-01-17",
       "artist": "Thomas Lennon & Friends Sing The Smiths",
       "title": "Thomas Lennon & Friends Sing The Smiths",
       "venue": "Great American Music Hall",
@@ -79,17 +66,17 @@
       "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzEzNTU1OjE4/clickthru?utm_source=jambase"
     },
     {
-      "id": "jambase-jambase:16925777",
-      "artist": "Mindi Abair",
-      "title": "Mindi Abair at Yoshi’s",
-      "venue": "Yoshi’s",
-      "city": "Oakland, CA",
-      "date": "2026-12-22",
-      "dateLabel": "Tue, Dec 22, 2026",
+      "id": "jambase-jambase:17602232",
+      "artist": "Scientist",
+      "title": "Scientist at The Chapel",
+      "venue": "The Chapel",
+      "city": "San Francisco, CA",
+      "date": "2026-12-30",
+      "dateLabel": "Wed, Dec 30, 2026",
       "source": "JamBase",
       "priceLow": null,
       "priceHigh": null,
-      "url": "https://etix.prf.hn/click/camref:1101lGKCg/destination:https://www.etix.com/ticket/p/82462098/mindi-abair-christmas-show-tue122226-oakland-yoshis?utm_source=jambase"
+      "url": "https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/YWZmOlNUVVMtNzE0NDM0OjE4/clickthru?utm_source=jambase"
     },
     {
       "id": "jambase-jambase:17262088",
@@ -378,6 +365,19 @@
       "url": "https://app.opendate.io/e/the-airborne-toxic-event-20-year-anniversary-tour-september-25-2026-689914?utm_source=jambase"
     },
     {
+      "id": "jambase-jambase:16563468",
+      "artist": "The Airborne Toxic Event",
+      "title": "The Airborne Toxic Event at The Guild Theatre",
+      "venue": "The Guild Theatre",
+      "city": "Menlo Park, CA",
+      "date": "2027-06-19",
+      "dateLabel": "Sat, Jun 19, 2027",
+      "source": "JamBase",
+      "priceLow": null,
+      "priceHigh": null,
+      "url": "https://app.opendate.io/e/the-airborne-toxic-event-20-year-anniversary-tour-september-26-2026-689934?utm_source=jambase"
+    },
+    {
       "id": "seatgeek-18557005",
       "artist": "San Francisco Opera",
       "title": "San Francisco Opera - Tosca",
@@ -496,6 +496,6 @@
     }
   ],
   "artistCount": 216,
-  "at": 1797804773483,
+  "at": 1798411743776,
   "source": "github-actions"
 }
