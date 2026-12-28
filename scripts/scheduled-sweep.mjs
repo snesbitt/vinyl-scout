@@ -100,6 +100,21 @@ function sourceRank(source) {
   return 2;
 }
 
+// 2026-12-28: a venue's own listing often names a show by its tour
+// ("Steel Pulse NYE 26/27 Reggae Against Racism Tour") where SeatGeek
+// names the act ("Steel Pulse"). Same building, same night, same show,
+// but the exact-match key below kept them as two cards. Treat the names
+// as the same act when one is the other plus extra words.
+function sameArtistKey(a, b) {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  var shortKey = a.length <= b.length ? a : b;
+  var longKey = a.length <= b.length ? b : a;
+  // Two words at least, so a one-word act ("Steel") never swallows
+  // a longer one ("Steel Pulse") playing the same room that night.
+  return shortKey.split(' ').length >= 2 && longKey.indexOf(shortKey + ' ') === 0;
+}
+
 function dedupeSameShow(list) {
   var groups = [];
   list.forEach(function (s) {
@@ -115,7 +130,7 @@ function dedupeSameShow(list) {
     for (var i = 0; i < groups.length; i++) {
       var rep = groups[i][0];
       if (String(rep.source || '').indexOf('Manual entry') === 0) continue;
-      if (normalizeArtistKey(rep.artist) !== aKey || (rep.date || '') !== dKey) continue;
+      if (!sameArtistKey(normalizeArtistKey(rep.artist), aKey) || (rep.date || '') !== dKey) continue;
       var repVKey = normalizeVenueKey(rep.venue);
       if (vKey && repVKey && (vKey.indexOf(repVKey) !== -1 || repVKey.indexOf(vKey) !== -1)) {
         target = groups[i];
