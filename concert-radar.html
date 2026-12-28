@@ -1387,8 +1387,7 @@
     var q = normalizeArtistKey(name);
     if (!q) return [];
     return comingSoonShows().filter(function (s) {
-      var a = normalizeArtistKey(s.artist);
-      return a.indexOf(q) !== -1 || q.indexOf(a) !== -1;
+      return watchNameMatches(q, normalizeArtistKey(s.artist));
     }).sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
   }
 
@@ -1413,9 +1412,31 @@
     var a = normalizeArtistKey(artist);
     if (!a) return false;
     return watching.some(function (w) {
-      var q = normalizeArtistKey(w.artist);
-      return a.indexOf(q) !== -1 || q.indexOf(a) !== -1;
+      return watchNameMatches(normalizeArtistKey(w.artist), a);
     });
+  }
+
+  // 2026-12-28: Susan's screenshot showed Zepparella, Bonobo and Goldie
+  // in Watching with no dates. The loose substring match used here
+  // before would also have paired "Goldie" with Goldie Boutilier, a
+  // different act. Rule, on normalised names: equal; or the longer name
+  // starts with the shorter one plus a space, and the shorter one has two
+  // words or more, or the next word is a descriptor ("Zepparella" vs
+  // "Zepparella the Led Zeppelin Powerhouse"); or the longer one is
+  // "... with <shorter>". Tested in scripts/test-watch-match.mjs.
+  var WATCH_DESCRIPTOR_WORDS = ['the', 'with', 'and', 'live', 'tour', 'presents', 'plus', 'feat', 'ft', 'featuring', 'nye', 'in', 'performing', 'tribute', 'celebrates', 'celebrating', 'a', 'an', 'all', 'dj', 'band'];
+  function watchNameMatches(q, a) {
+    if (!q || !a) return false;
+    if (q === a) return true;
+    var shortKey = q.length <= a.length ? q : a;
+    var longKey = q.length <= a.length ? a : q;
+    if (longKey.indexOf(shortKey + ' ') === 0) {
+      if (shortKey.split(' ').length >= 2) return true;
+      var nextWord = longKey.slice(shortKey.length + 1).split(' ')[0];
+      return WATCH_DESCRIPTOR_WORDS.indexOf(nextWord) !== -1;
+    }
+    var withAt = longKey.indexOf('with ' + shortKey);
+    return withAt !== -1 && longKey.slice(withAt + 5 + shortKey.length).replace(/^\s.*$/, '') === '';
   }
 
   function renderWatchList() {
