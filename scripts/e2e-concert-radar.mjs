@@ -772,7 +772,7 @@ await runPastShowRegression("v21.5 expired shows: fresh sweep + Watching panel (
 // it) plus manually added shows, one past and one future.
 await runPastShowRegression("v21.5 expired shows: stale-but-fresh localStorage cache + manually added shows", {
   seedStorage: (ls) => {
-    ls.setItem("cr_catalog_cache_v4", JSON.stringify({
+    ls.setItem("cr_catalog_cache_v5", JSON.stringify({
       at: Date.now(),
       artistCount: 3,
       shows: [relShow("Cache Past Band", "Cached Expired Hall", -3), relShow("Cache Future Band", "Cached Future Hall", 4)],

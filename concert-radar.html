@@ -1107,7 +1107,7 @@
   // reaches a browser without another manual bump, long enough not to
   // multiply live SeatGeek/venue-scrape calls on every normal page visit
   // (still governed by SWEEP_CONCURRENCY either way).
-  var LS_CACHE = 'cr_catalog_cache_v4';
+  var LS_CACHE = 'cr_catalog_cache_v5'; // v5 2026-12-28: drop caches that lost the weekly JamBase shows
   var CACHE_MAX_AGE_MS = 60 * 60 * 1000; // 1h — re-sweep automatically once stale (was 12h through v18.2)
   var SWEEP_CONCURRENCY = 5; // parallel /api/tour-dates calls during a catalog sweep
 
@@ -2576,6 +2576,16 @@
   // Used only as an instant first paint for a browser with no local
   // cache yet (new device, cleared profile) — real freshness still comes
   // from sweepCatalog() below, which always runs after this either way.
+  // Weekly-sweep shows still relevant to this artist list. Appended AFTER
+  // the live results, so dedupeById() keeps the live copy of any show
+  // both found. Past dates drop out later in comingSoonShows().
+  function keepWeeklyShows(serverCache, artists) {
+    if (!serverCache || !Array.isArray(serverCache.shows)) return [];
+    return normalizeVenueShows(serverCache.shows).filter(function (s) {
+      return s && artistIsRelevant(s.artist, artists);
+    });
+  }
+
   function fetchServerCatalogCache() {
     return fetch('/api/catalog-cache')
       .then(function (res) { return res.ok ? res.json() : null; })
@@ -2733,6 +2743,13 @@
     // artist-agnostic (geo-scoped, not artist-scoped), so it kicks off
     // immediately too rather than waiting on the artist list.
     var jambaseShowsPromise = fetchJambaseShows();
+    // 2026-12-28: the live JamBase call reads one page (about the next
+    // week of Bay Area shows) on purpose, to stay cheap per visit. But
+    // its result REPLACED catalogShows, so every JamBase show further out
+    // that the weekly full sweep had found (Zepparella, Guild Theatre,
+    // 27 Feb 2027) vanished on the first live sweep. Fetch the weekly
+    // cache alongside and keep its shows; live data still wins on id.
+    var serverCachePromise = fetchServerCatalogCache();
 
     return fetchDistinctArtists().then(function (artists) {
       // Three sources run in parallel: the existing per-artist SeatGeek
@@ -2751,11 +2768,13 @@
             .catch(function () { return []; });
         }),
         venueShowsPromise,
-        jambaseShowsPromise
+        jambaseShowsPromise,
+        serverCachePromise
       ]).then(function (results) {
         var perArtistShows = results[0];
         var venueShows = results[1];
         var jambaseShows = results[2];
+        var serverCache = results[3];
         var relevantVenueShows = normalizeVenueShows(venueShows).filter(function (s) {
           return artistIsRelevant(s.artist, artists);
         });
@@ -2770,6 +2789,7 @@
         });
         var all = relevantVenueShows.concat(relevantJambaseShows);
         perArtistShows.forEach(function (list) { if (list) all = all.concat(list); });
+        all = all.concat(keepWeeklyShows(serverCache, artists));
         // De-dupe by id in case the same show surfaced under two different
         // artist queries (e.g. a co-headline bill in both the catalog and
         // the wishlist).
