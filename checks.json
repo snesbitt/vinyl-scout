@@ -172,16 +172,20 @@
     "concert-radar": {
       "result": "pass",
       "reason": "",
-      "checked_at": "2026-12-21T23:57:59.597Z",
+      "checked_at": "2026-12-29T01:25:13.293Z",
       "every_hours": 168,
       "stale_after_hours": 192,
-      "last_pass_at": "2026-12-21T23:57:59.597Z",
+      "last_pass_at": "2026-12-29T01:25:13.293Z",
       "trigger": "schedule",
       "workflow": "Concert Radar health check",
       "job": "concert-radar-health-check",
-      "commit": "481cffd",
-      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/50930222759",
+      "commit": "23095d2",
+      "run_url": "https://github.com/snesbitt/vinyl-scout/actions/runs/52424868126",
       "history": [
+        {
+          "at": "2026-12-29T01:25:13.293Z",
+          "result": "pass"
+        },
         {
           "at": "2026-12-21T23:57:59.597Z",
           "result": "pass"
@@ -353,5 +357,5 @@
   "schema": 1,
   "repo": "snesbitt/vinyl-scout",
   "how_to_read": "One entry per scheduled or main-branch check. result is pass, fail or cancelled. If now minus checked_at is more than stale_after_hours, the check has not reported: treat that as a problem too. Written by scripts/record-check.mjs on main; never edit by hand.",
-  "updated_at": "2026-12-28T16:48:45.786Z"
+  "updated_at": "2026-12-29T01:25:13.293Z"
 }
